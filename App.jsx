@@ -94,10 +94,10 @@ function App() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 via-yellow-900 to-gray-800 text-yellow-100 flex flex-row font-serif">
       {/* Left Column: Character Sheet */}
-      <div className="flex-1 p-10 flex flex-col gap-10 bg-opacity-80 bg-gray-900">
+      <div className="flex-1 p-10 flex flex-col gap-10 bg-transparent">
         <div className="mb-6 text-4xl font-bold text-yellow-300 tracking-widest drop-shadow-lg">D&D 5e Player Dashboard</div>
         {/* Core Stats */}
-        <div className="bg-yellow-900 bg-opacity-40 rounded-2xl p-8 shadow-xl border border-yellow-700">
+        <div className="glass-panel rounded-2xl p-8 glow-effect">
           <div className="text-2xl font-semibold mb-6 text-yellow-200">Core Stats</div>
           <div className="grid grid-cols-3 gap-8">
             {STAT_NAMES.map((stat) => (
@@ -119,7 +119,7 @@ function App() {
           </div>
         </div>
         {/* Saving Throws */}
-        <div className="bg-yellow-900 bg-opacity-40 rounded-2xl p-8 shadow-xl border border-yellow-700">
+        <div className="glass-panel rounded-2xl p-8 glow-effect">
           <div className="text-2xl font-semibold mb-6 text-yellow-200 flex items-center"><Shield className="w-6 h-6 mr-3" /> Saving Throws</div>
           <div className="grid grid-cols-3 gap-8">
             {STAT_NAMES.map((stat) => (
@@ -131,7 +131,7 @@ function App() {
           </div>
         </div>
         {/* Skill Checks */}
-        <div className="bg-yellow-900 bg-opacity-40 rounded-2xl p-8 shadow-xl border border-yellow-700">
+        <div className="glass-panel rounded-2xl p-8 glow-effect">
           <div className="text-2xl font-semibold mb-6 text-yellow-200 flex items-center"><ScrollText className="w-6 h-6 mr-3" /> Skill Checks</div>
           <div className="grid grid-cols-2 gap-6">
             {SKILLS.map((skill) => (
@@ -144,7 +144,7 @@ function App() {
           </div>
         </div>
         {/* Attacks */}
-        <div className="bg-yellow-900 bg-opacity-40 rounded-2xl p-8 shadow-xl border border-yellow-700">
+        <div className="glass-panel rounded-2xl p-8 glow-effect">
           <div className="text-2xl font-semibold mb-6 text-yellow-200 flex items-center"><Sword className="w-6 h-6 mr-3" /> Attacks</div>
           <div className="mb-6 flex gap-4 items-center">
             <input
@@ -189,7 +189,7 @@ function App() {
         </div>
       </div>
       {/* Right Column: Combat Flowchart */}
-      <div className="w-[800px] flex-shrink-0 p-10 bg-yellow-900 bg-opacity-50 border-l border-yellow-700 flex flex-col items-center justify-start min-h-screen">
+      <div className="w-[800px] flex-shrink-0 p-10 glass-panel border-l-0 rounded-l-3xl flex flex-col items-center justify-start min-h-[95vh] my-auto mr-5 glow-effect">
         <div className="mb-8 text-4xl font-bold text-yellow-300 tracking-widest drop-shadow-lg">Combat Flowchart</div>
         <div className="flex flex-col items-center gap-12 mt-6">
           {flowchartSteps.map((step, idx) => (

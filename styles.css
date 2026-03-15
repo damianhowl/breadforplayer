@@ -1,3 +1,71 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cinzel", "PT Serif", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  
+  --color-brand-900: #1a0f0a;
+  --color-brand-800: #2d1a11;
+  --color-brand-700: #4a2b1b;
+  --color-brand-600: #6b3e26;
+  --color-brand-500: #8c5232;
+  --color-accent-400: #ffc107;
+  --color-accent-200: #ffe066;
+}
+
+@layer base {
+  body {
+    background: radial-gradient(circle at top, var(--color-brand-800), var(--color-brand-900));
+    color: #e5e5e5;
+    font-family: var(--font-sans);
+    margin: 0;
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: rgba(26, 15, 10, 0.4);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 193, 7, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-brand-900);
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-brand-600);
+  border-radius: 20px;
+  border: 2px solid var(--color-brand-900);
+}
+
+/* Glow animation */
+@keyframes magicalGlow {
+  0% { box-shadow: 0 0 10px rgba(255, 193, 7, 0.2); }
+  50% { box-shadow: 0 0 25px rgba(255, 193, 7, 0.5); }
+  100% { box-shadow: 0 0 10px rgba(255, 193, 7, 0.2); }
+}
+
+.glow-effect:hover {
+  animation: magicalGlow 2s infinite ease-in-out;
+  border-color: var(--color-accent-400) !important;
+}
+
+/* Base Inputs enhancement */
+input[type="number"], input[type="text"], select {
+  transition: all 0.3s ease;
+  background-color: rgba(0, 0, 0, 0.3) !important;
+}
+
+input:focus, select:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-accent-400);
+  background-color: rgba(0, 0, 0, 0.5) !important;
+}
